@@ -1,62 +1,34 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule], // IMPORTANT for ngClass, ngModel, etc.
+  imports: [FormsModule],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
 
-  // Interpolation & property binding
-  title: string = "Angular App";
-  score: number = 95;
-  currentYear: number = new Date().getFullYear();
+  studentName: string = "Mark Lloyd Yadao";
+  section: string = "";
+  score: number = 75;
+  gradeColor: string = "#2E75B6";
+  colSpan: number = 2;
 
-  getGrade(): string {
-    return this.score >= 60 ? "PASS" : "FAIL";
+  // Auto current date
+  currentDate: string = new Date().toLocaleDateString();
+
+  getLetterGrade(): string {
+    if (this.score >= 90) return "A";
+    else if (this.score >= 80) return "B";
+    else if (this.score >= 70) return "C";
+    else if (this.score >= 60) return "D";
+    else return "F";
   }
 
-  isDisabled: boolean = true;
-  imgSrc: string = "https://th.bing.com/th?id=ORMS.b9f2882f9997663981936d926cbc97df&pid=Wdp&w=612&h=304&qlt=90&c=1&rs=1&dpr=1&p=0";
-  inputMax: number = 100;
-
-  toggleButton() {
-    this.isDisabled = !this.isDisabled;
+  onScoreInput(event: Event): void {
+    this.score = (event.target as HTMLInputElement).valueAsNumber;
+    this.gradeColor = this.score >= 60 ? "green" : "red";
   }
-
-  // Event binding
-  count: number = 0;
-  lastKey: string = "";
-  typedText: string = "";
-
-  onClick(): void { this.count++; }
-  onKey(event: KeyboardEvent): void { this.lastKey = event.key; }
-  onInput(event: Event): void { this.typedText = (event.target as HTMLInputElement).value; }
-
-  // Two-way binding
-  studentName: string = "Maria";
-  studentScore: number = 85;
-
-  // Attribute binding
-  span: number = 2;
-  ariaDesc: string = "User score input";
-  userId: string = "u-042";
-  isWide: boolean = true;
-
-  // Class binding
-  isActive: boolean = false;
-  hasError: boolean = true;
-  size: string = "medium"; // small | medium | large
-
-  toggleActive(): void { this.isActive = !this.isActive; }
-
-  // Style binding
-  fontColor: string = "#1F3864";
-  bgColor: string = "#EBF3FB";
-  fontSize: number = 16;
-
 }

@@ -1,78 +1,66 @@
-<h1>{{ title }}</h1>
-<p>Score: {{ score }} / 100</p>
-<p>Next yr: {{ currentYear + 1 }}</p>
-<p>Result: {{ getGrade() }}</p>
-<p>{{ score > 90 ? "Excellent!" : "Keep trying" }}</p>
+<div class="container">
 
-<hr>
+  <!-- 🔵 BLUE HEADER FORM -->
+  <div class="blue-form">
+    <div class="row">
+      <div class="label">Student Name:</div>
+      <div class="value">
+        <input type="text" [(ngModel)]="studentName">
+      </div>
 
-<h2>Property Binding</h2>
-<button [disabled]="isDisabled">Submit</button>
-<button (click)="toggleButton()">Toggle Submit Button</button>
-<br><br>
-<img [src]="imgSrc" [alt]="'Angular Logo'" />
-<br><br>
-<input type="number" [max]="inputMax" [placeholder]="'Enter score'" />
+      <div class="label">Section:</div>
+      <div class="value">
+        <input type="text" [(ngModel)]="section">
+      </div>
+    </div>
 
-<hr>
+    <div class="row">
+      <div class="label">Date:</div>
+      <div class="value underline">
+        {{ currentDate }}
+      </div>
 
-<h2>Event Binding</h2>
-<button (click)="onClick()">Clicked {{ count }} times</button>
-<br><br>
-<input (keyup)="onKey($event)" placeholder="Press a key" />
-<p>Last key: {{ lastKey }}</p>
-<br>
-<input (input)="onInput($event)" placeholder="Type something" />
-<p>You typed: {{ typedText }}</p>
+      <div class="label">Score:</div>
+      <div class="value underline">
+        {{ score }} / 170
+      </div>
+    </div>
+  </div>
 
-<hr>
+  <hr>
 
-<h2>Two-way Binding</h2>
-<input [(ngModel)]="studentName" placeholder="Enter name" />
-<p>Hello, {{ studentName }}!</p>
-<input type="range" min="0" max="100" [(ngModel)]="studentScore" />
-<p>Score: {{ studentScore }}</p>
-<input [ngModel]="studentName" (ngModelChange)="studentName = $event" />
+  <!-- Grade Calculator -->
+  <h2>Grade Calculator</h2>
 
-<hr>
+  <!-- Event + Property + Attribute Binding -->
+  <input type="number"
+         [max]="100"
+         (input)="onScoreInput($event)"
+         [attr.aria-label]="'Score Input'">
 
-<h2>Attribute Binding</h2>
-<table>
-  <tr>
-    <td [attr.colspan]="span">Spans 2 columns</td>
-    <td [attr.colspan]="isWide ? 2 : null">Conditional span</td>
-  </tr>
-</table>
-<button [attr.aria-label]="ariaDesc">Submit</button>
-<div [attr.data-user-id]="userId">User card</div>
+  <!-- String Interpolation -->
+  <p>Letter Grade:
+    <span [style.color]="gradeColor">
+      {{ getLetterGrade() }}
+    </span>
+  </p>
 
-<hr>
+  <!-- Property Binding -->
+  <button [disabled]="score < 60">Submit</button>
 
-<h2>Class Binding</h2>
-<div class="box" 
-     [class.active]="isActive" 
-     [class.error]="hasError">
-  Status indicator
-</div>
-<p [ngClass]="{
-  'text-small': size === 'small',
-  'text-medium': size === 'medium',
-  'text-large': size === 'large'
-}">Resizable text</p>
-<button (click)="toggleActive()">Toggle Active</button>
+  <!-- Attribute Binding -->
+  <table>
+    <tr>
+      <td [attr.colspan]="colSpan">Grade Summary</td>
+    </tr>
+  </table>
 
-<hr>
+  <!-- Class Binding -->
+  <div
+    class="status-box"
+    [class.passing]="score >= 60"
+    [class.failing]="score < 60">
+    Status: {{ score >= 60 ? 'Passing' : 'Failing' }}
+  </div>
 
-<h2>Style Binding</h2>
-<p [style.color]="fontColor"
-   [style.background-color]="bgColor"
-   [style.fontSize.px]="fontSize">
-  Styled paragraph
-</p>
-<div [ngStyle]="{
-  'color': fontColor,
-  'font-size': fontSize + 'px',
-  'border': '2px solid ' + fontColor
-}">
-  ngStyle demo
 </div>
